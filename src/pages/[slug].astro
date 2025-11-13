@@ -1,0 +1,33 @@
+---
+import { sanityClient } from '../lib/sanityClient';
+import { allPagesQuery, singlePageQuery } from '../lib/queries';
+
+// Build-time routes generated from Sanity
+export async function getStaticPaths() {
+  const pages = await sanityClient.fetch(allPagesQuery);
+
+  return pages.map((page: any) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+// The page is passed in via props to avoid refetching during build
+const { page } = Astro.props as { page: any };
+// If you'd prefer to refetch by slug at runtime/build, use:
+// const page = await sanityClient.fetch(singlePageQuery, { slug: Astro.params.slug });
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{page?.title ?? 'Untitled page'}</title>
+  </head>
+  <body>
+    <a href="/">← Back to list</a>
+    <h1>{page?.title}</h1>
+
+    <h2>Raw page data</h2>
+    <pre>{JSON.stringify(page, null, 2)}</pre>
+  </body>
+</html>

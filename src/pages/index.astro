@@ -1,11 +1,30 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import { sanityClient } from '../lib/sanityClient';
+import { allPagesQuery } from '../lib/queries';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const pages = await sanityClient.fetch(allPagesQuery);
 ---
 
 <Layout>
-	<Welcome />
+	<h1>Pages from Sanity</h1>
+
+	{(!pages || pages.length === 0) ? (
+		<p>No pages found in Sanity.</p>
+	) : (
+		<ul>
+			{pages.map((page: any) => (
+				<li>
+					<a href={`/${page.slug}`}>{page.title ?? page._id}</a>
+				</li>
+			))}
+		</ul>
+	)}
+
+	<hr />
+
+	<h2>Debug dump (first page)</h2>
+	{pages[0] && (
+		<pre>{JSON.stringify(pages[0], null, 2)}</pre>
+	)}
 </Layout>
