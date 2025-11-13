@@ -1,0 +1,208 @@
+---
+import { SITE_TITLE } from '../consts';
+import HeaderLink from './HeaderLink.astro';
+import SiteNav from './SiteNav.astro';
+import { getSiteSettings } from '../lib/siteSettings';
+
+const siteSettings = await getSiteSettings();
+const socialLinks = siteSettings.socialLinks || {};
+---
+
+<header class="site-header site-header--sticky relative z-[100] border-b">
+	<nav class="site-container z-50">
+		<div class="flex items-center justify-between py-4">
+			<div class="flex items-center flex-none">
+				<a href="/" class="block">
+					<img id="site-logo" src="/logo/logo-wide-light.svg" alt={SITE_TITLE} class="h-10 block" />
+				</a>
+			</div>
+
+			<div class="flex items-center gap-6">
+				<!-- desktop nav -->
+				<div class="hidden sm:flex">
+					<SiteNav socialLinks={socialLinks} />
+				</div>
+				<!-- mobile hamburger (visible on small screens) -->
+				<button id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav-overlay" class="sm:hidden inline-flex items-center justify-center p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2">
+					<span class="sr-only">Open main menu</span>
+					<span class="hamburger" aria-hidden="true">
+						<span class="bar"></span>
+						<span class="bar"></span>
+						<span class="bar"></span>
+					</span>
+				</button>
+			</div>
+		</div>
+	</nav>
+</header>
+
+<!-- Mobile nav overlay -->
+<div id="mobile-nav-overlay" class="fixed inset-0 z-50 bg-navy text-white hidden" aria-hidden="true">
+	<div class="flex flex-col items-center justify-center min-h-screen space-y-8 text-center p-6">
+		
+		<nav>
+			<SiteNav vertical={true} socialLinks={socialLinks} />
+		</nav>
+	</div>
+</div>
+
+<style>
+  .site-header {
+    background: white;
+    border-bottom: 1px solid #e1e5e9;
+  }
+  
+  .site-header--sticky {
+    position: sticky;
+    top: 0;
+  }
+  
+  .site-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  
+  .bg-navy {
+    background-color: #1a237e;
+  }
+  
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    width: 24px;
+    height: 24px;
+    justify-content: space-around;
+  }
+  
+  .bar {
+    width: 100%;
+    height: 2px;
+    background-color: currentColor;
+    transition: all 0.3s ease;
+  }
+  
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  
+  /* Utility classes */
+  .flex { display: flex; }
+  .items-center { align-items: center; }
+  .justify-between { justify-content: space-between; }
+  .justify-center { justify-content: center; }
+  .flex-col { flex-direction: column; }
+  .flex-none { flex: none; }
+  .gap-6 { gap: 1.5rem; }
+  .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+  .p-2 { padding: 0.5rem; }
+  .p-6 { padding: 1.5rem; }
+  .h-10 { height: 2.5rem; }
+  .block { display: block; }
+  .inline-flex { display: inline-flex; }
+  .hidden { display: none; }
+  .fixed { position: fixed; }
+  .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+  .relative { position: relative; }
+  .z-50 { z-index: 50; }
+  .z-[100] { z-index: 100; }
+  .border-b { border-bottom: 1px solid #e1e5e9; }
+  .rounded-md { border-radius: 0.375rem; }
+  .min-h-screen { min-height: 100vh; }
+  .space-y-8 > * + * { margin-top: 2rem; }
+  .text-center { text-align: center; }
+  .text-white { color: white; }
+  .focus\:outline-none:focus { outline: none; }
+  .focus\:ring-2:focus { box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5); }
+  .focus\:ring-offset-2:focus { box-shadow: 0 0 0 2px white, 0 0 0 4px rgba(59, 130, 246, 0.5); }
+  
+  @media (min-width: 640px) {
+    .sm\:flex { display: flex; }
+    .sm\:hidden { display: none; }
+  }
+  
+  /* Mobile menu animations */
+  #mobile-nav-overlay.open {
+    animation: fadeIn 0.3s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  /* Menu open state - prevent body scroll */
+  html.menu-open {
+    overflow: hidden;
+  }
+</style>
+
+<script>
+;(function () {
+	const toggleEl = document.getElementById('menu-toggle')
+	const overlayEl = document.getElementById('mobile-nav-overlay')
+	if (!(toggleEl instanceof HTMLElement) || !(overlayEl instanceof HTMLElement)) return
+
+	const toggle = toggleEl
+	const overlay = overlayEl
+
+		function open() {
+			overlay.classList.remove('hidden')
+			overlay.classList.add('open')
+			overlay.setAttribute('aria-hidden', 'false')
+			toggle.setAttribute('aria-expanded', 'true')
+			document.body.style.overflow = 'hidden'
+			document.documentElement.classList.add('menu-open')
+				// swap logo to dark version when menu opens
+				const logo = document.getElementById('site-logo')
+				if (logo instanceof HTMLImageElement) logo.src = '/logo/logo-wide-dark.svg'
+			const first = overlay.querySelector('.mobile-nav-link')
+			if (first instanceof HTMLElement) first.focus()
+		}
+
+		function close() {
+			overlay.classList.add('hidden')
+			overlay.classList.remove('open')
+			overlay.setAttribute('aria-hidden', 'true')
+			toggle.setAttribute('aria-expanded', 'false')
+			document.body.style.overflow = ''
+			document.documentElement.classList.remove('menu-open')
+			// restore logo when menu closes
+			const logo = document.getElementById('site-logo')
+			if (logo instanceof HTMLImageElement) logo.src = '/logo/logo-wide-light.svg'
+			if (typeof toggle.focus === 'function') toggle.focus()
+		}
+
+	toggle.addEventListener('click', function () {
+		if (overlay.classList.contains('hidden')) open()
+		else close()
+	})
+
+	// close when pressing Escape
+	document.addEventListener('keydown', function (e) {
+		if (e.key === 'Escape' && !overlay.classList.contains('hidden')) close()
+	})
+
+	// close when clicking the backdrop (but not when clicking inside the nav)
+	overlay.addEventListener('click', function (e) {
+		const target = e.target
+		if (!(target instanceof Element)) return
+		// if click is directly on the overlay (backdrop), close
+		if (target === overlay) return close()
+		const a = target.closest('.mobile-nav-link')
+		if (a) close()
+	})
+})()
+</script>

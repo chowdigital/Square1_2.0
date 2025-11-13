@@ -1,0 +1,725 @@
+/*
+  The CSS in this style tag is based off of Bear Blog's default CSS.
+  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
+  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
+ */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Alegreya:wght@400&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  CSS Table of Contents
+  ---------------------
+  1. Base (fonts, body)
+  2. Layout (main, full-bleed)
+  3. Typography (headings, code, pre)
+  4. Accessibility (.sr-only)
+  5. Prose / Spacing
+  6. Navigation (mobile overlay)
+  7. Hamburger / Toggle
+  8. Hero
+  9. Components / Utilities (lists, buttons, etc.)
+  10. Page-specific helpers (at bottom)
+  11. Image Triangle corner 
+12. Buttons 
+  Use these headers to quickly find sections. Keep rules grouped and
+  add new utilities into the appropriate section.
+
+
+/* //////////////////////////////////////////////////////////////////////////////////////////////////////////////////// */
+/* 1 Base ///////////////////////////////////////////////////////////////////////////////////////////////////////////// */
+/* //////////////////////////////////////////////////////////////////////////////////////////////////////////////////// */
+
+/* Using Google Fonts: Montserrat for UI, Alegreya for body */
+/* Base: fonts, body defaults, color and typebase */
+:root {
+  --navy: #20353f;
+  --yellow: #fab32d;
+  --background: #ffffff;
+  --accent: var(--navy);
+  --accent-light: rgba(32, 53, 63, 0.12);
+  --white: #fcf9f3;
+  --black: #000000;
+  /* additional brand colors */
+  --beige: #f5f0e7;
+  --brick: #a55d43;
+  --orange: #dd642d;
+  --blue: #82b6dd;
+  --red: #c14d3c;
+  --navy: #20353f;
+  --yellow: #fab32d;
+  /* Global vertical spacing scale for sections */
+  --section-space-y: clamp(2rem, 6vw, 5rem);
+}
+
+body {
+  font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  background: var(--white);
+
+  background-size: 100% 600px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  /* Make all text black by default */
+  @apply text-black;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* //////////////////////////////////////////////////////////////////////////////////////////////////////////////////// */
+/* 2 Layout ///////////////////////////////////////////////////////////////////////////////////////////////////////////// */
+/* //////////////////////////////////////////////////////////////////////////////////////////////////////////////////// */
+/* Page container and section layout rules */
+main {
+  /* allow the main column to shrink on small viewports but cap at 1200px */
+  width: calc(100% - 2em);
+  max-width: 1200px;
+  margin: auto;
+  padding: 3em 1em;
+}
+section {
+  margin-bottom: 6em;
+}
+/* Global section vertical spacing (avoids full-bleed, which manages its own) */
+#hero-title {
+  margin-bottom: 4em;
+  /* Only add top spacing when there is a preceding sibling */
+  margin-top: 0;
+}
+
+/* A reusable container class that matches the main content width and padding
+   Use this for headers, footers, and other elements that should align with main */
+.site-container {
+  width: calc(100% - 2em);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1em;
+}
+
+/* Sticky header with blurred backdrop and translucent white overlay */
+.site-header--sticky {
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  /* 50% beige overlay to match site background while allowing backdrop blur */
+  background-color: rgba(245, 240, 231, 0.5); /* 50% of --beige (#f5f0e7) */
+  /* fallback for browsers without backdrop-filter */
+  background-clip: padding-box;
+}
+
+/* Ensure the border remains visible on translucent background */
+
+/* Utility to make a section full-width (no container constraints). Use:
+   <section class="full-bleed"> ... </section> */
+/* Utility: full-bleed sections that span the viewport */
+.full-bleed {
+  /* Make the element span the full viewport width even when nested inside
+     a centered container like `main`. This cancels out `main`'s max-width,
+     margin and horizontal padding. Keep vertical padding for rhythm. */
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  width: 100vw;
+  max-width: none;
+  /* keep vertical spacing but remove horizontal padding that main provides */
+  padding-top: 3em;
+  padding-bottom: 3em;
+  padding-left: 0;
+  padding-right: 0;
+}
+/* //////////////////////////////////////////////////////////////////////////////////////////////////////////////////// */
+/* 3 Typography /////////////////////////////////////////////////////////////////////////////////////////////////////// */
+/* //////////////////////////////////////////////////////////////////////////////////////////////////////////////////// */
+/* Headings (sizing and font family overrides) */
+h1 {
+  font-size: 3.052em;
+}
+h2 {
+  font-size: 2.441em;
+}
+h3 {
+  font-size: 1.953em;
+}
+h4 {
+  font-size: 1.1em;
+}
+h5 {
+  font-size: 1.25em;
+}
+strong,
+b {
+  font-weight: 700;
+}
+a {
+  font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  /* Links inherit the black text color, but hover to blue */
+  @apply text-black;
+  transition: color 150ms ease;
+}
+a:hover {
+  @apply text-blue;
+}
+
+/* Ensure headings use Montserrat */
+
+h1 {
+  font-size: 3.052em;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 300;
+}
+
+h2 {
+  font-size: 2.441em;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 300;
+}
+
+h3 {
+  font-size: 1.953em;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 300;
+}
+h4 {
+  font-size: 1em;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 300;
+}
+code {
+  padding: 2px 5px;
+  background-color: rgb(var(--gray-light));
+  border-radius: 2px;
+}
+pre {
+  padding: 1.5em;
+  border-radius: 8px;
+}
+pre > code {
+  all: unset;
+}
+
+/* //////////////////////////////////////////////////////////////////////////////////////////////////////////////////// */
+/* 4 Accessibility /////////////////////////////////////////////////////////////////////////////////////////////////// */
+/* //////////////////////////////////////////////////////////////////////////////////////////////////////////////////// */
+.sr-only {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  position: absolute !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  /* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
+  clip: rect(1px 1px 1px 1px);
+  /* maybe deprecated but we need to support legacy browsers */
+  clip: rect(1px, 1px, 1px, 1px);
+  /* modern browsers, clip-path works inwards from each corner */
+  clip-path: inset(50%);
+  /* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
+  white-space: nowrap;
+}
+
+/* Spacing between paragraphs inside prose/content.prose
+   - small screens: moderate gap
+   - larger screens: increased gap for readability */
+
+/* //////////////////////////////////////////////////////////////////////////////////////////////////////////////////// */
+/* 5 Prose / Spacing ////////////////////////////////////////////////////////////////////////////////////////////////// */
+/* //////////////////////////////////////////////////////////////////////////////////////////////////////////////////// */
+.prose p + p,
+.content.prose p + p {
+  margin-top: 1.25rem; /* 20px */
+}
+
+@media (min-width: 640px) {
+  .prose p + p,
+  .content.prose p + p {
+    margin-top: 1.5rem; /* 24px */
+  }
+}
+
+@media (min-width: 1024px) {
+  .prose p + p,
+  .content.prose p + p {
+    margin-top: 2rem; /* 32px */
+  }
+}
+
+/* Mobile nav overlay styles */
+
+#mobile-nav-overlay {
+  background-color: var(--navy);
+  color: white;
+}
+.mobile-nav-link {
+  color: white;
+  text-decoration: none;
+  transition:
+    transform 220ms ease,
+    opacity 220ms ease;
+  transform: translateY(8px);
+  opacity: 0;
+}
+#mobile-nav-overlay:not(.hidden) .mobile-nav-link {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Overlay open/close (use .open to trigger visible state) */
+#mobile-nav-overlay {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s cubic-bezier(0.4, 2, 0.6, 1);
+}
+#mobile-nav-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Mobile nav link animation */
+.mobile-nav-link {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.4s cubic-bezier(0.4, 2, 0.6, 1),
+    transform 0.4s cubic-bezier(0.4, 2, 0.6, 1);
+}
+#mobile-nav-overlay.open .mobile-nav-link {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Optional: small hover background for close button */
+button[aria-label="Close menu"]:hover {
+  background: rgba(32, 53, 63, 0.06);
+}
+
+/* Hamburger icon (3 bars) */
+.hamburger {
+  display: inline-block;
+  width: 24px;
+  height: 18px;
+  position: relative;
+}
+.hamburger .bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: currentColor;
+  transition:
+    transform 0.32s cubic-bezier(0.2, 0.9, 0.3, 1),
+    opacity 0.2s ease;
+}
+.hamburger .bar:nth-child(1) {
+  top: 0;
+}
+.hamburger .bar:nth-child(2) {
+  top: 8px;
+}
+.hamburger .bar:nth-child(3) {
+  top: 16px;
+}
+
+/* when open, turn into an X */
+.menu-open .hamburger .bar:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.menu-open .hamburger .bar:nth-child(2) {
+  opacity: 0;
+}
+.menu-open .hamburger .bar:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Remove hover/focus box only for the mobile menu toggle (keep focus styles for accessibility via outline when needed) */
+#menu-toggle {
+  background: transparent;
+}
+#menu-toggle:focus,
+#menu-toggle:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: none;
+}
+
+/* Ensure hamburger bars become white when menu is open */
+.menu-open .hamburger .bar {
+  background: #ffffff; /* white X */
+}
+
+.hero-title {
+  /* keep left/right/bottom borders; we'll redraw the top border in segments so we can leave a gap */
+  border: 3px solid var(--navy);
+  position: relative;
+  margin-bottom: 2em;
+}
+
+/* Use the element's currentColor for the triangle. Combine with a Tailwind
+  text color utility: e.g. `<h1 class="hero-title hero-triangle--current text-yellow-500">` */
+.hero-triangle--current {
+  --hero-triangle: currentColor;
+}
+
+/* Embla carousel minimal styles */
+.embla {
+  overflow: hidden;
+}
+.embla__viewport {
+  overflow: hidden;
+  width: 100%;
+  transition: height 300ms ease; /* smooth height changes between slides */
+}
+.embla__container {
+  display: flex;
+  gap: 1rem;
+}
+.embla__slide {
+  min-width: 100%;
+  box-sizing: border-box;
+}
+.embla__controls button {
+  cursor: pointer;
+}
+
+/* Brand-styled Embla controls: navy buttons with orange isosceles right triangles */
+.testimonials-slider .embla__controls button {
+  background: var(--navy);
+  color: #ffffff;
+  border-radius: 0; /* remove rounded edges */
+  border: none;
+  /* slightly wider, less tall */
+  padding: 0.4rem 1.25rem;
+  line-height: 1.1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.testimonials-slider .embla__controls .embla__prev::before,
+.testimonials-slider .embla__controls .embla__next::after {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  /* isosceles right triangle using borders */
+  border-top: 0.6em solid transparent;
+  border-bottom: 0.6em solid transparent;
+}
+.testimonials-slider .embla__controls .embla__prev::before {
+  border-right: 0.6em solid var(--orange); /* left-pointing arrow */
+  margin-right: 0.25rem;
+}
+.testimonials-slider .embla__controls .embla__next::after {
+  border-left: 0.6em solid var(--orange); /* right-pointing arrow */
+  margin-left: 0.25rem;
+}
+
+.testimonials-slider .embla__controls button:hover {
+  filter: brightness(1.05);
+}
+.testimonials-slider .embla__controls button:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* Inline hero logo sizing: match the H1 cap height and extend slightly into descender area.
+   - Use em units so the logo scales with the font-size of the H1.
+   - Slight downward translate to cover descenders like 'g', 'y', 'p'. */
+.inline-hero-logo {
+  height: 0.8em; /* slightly taller than the em to cover descender space */
+  width: auto;
+  display: inline-block;
+  vertical-align: baseline; /* align with text baseline */
+  transform: translateY(0.12em); /* nudge down into descender area */
+}
+
+/* Ensure the logo doesn't cause line-height issues inside hero h1 */
+.hero-title h1 {
+  line-height: 1; /* keep tight so the logo aligns with the text size */
+}
+
+/* For list-style replacement */
+.content ul {
+  list-style: none;
+  padding-left: 0;
+}
+/* Position bullets per list item so they align with each line of text */
+/* //////////////////////////////////////////////////////////////////////////////////////////////////////////////////// */
+/* Testimonials Slider Decorative Quotes */
+/* //////////////////////////////////////////////////////////////////////////////////////////////////////////////////// */
+.testimonials-slider {
+  position: relative;
+}
+.testimonials-slider::before,
+.testimonials-slider::after {
+  content: "";
+  position: absolute;
+  font-size: clamp(4rem, 18vw, 14rem); /* responsive giant quotes */
+  line-height: 1;
+  font-weight: 300;
+  color: var(--orange);
+  font-family: "Alegreya", serif;
+  opacity: 1; /* subtle so body text stays readable */
+  pointer-events: none;
+  z-index: 1; /* behind the slide content wrapper */
+}
+.testimonials-slider::before {
+  content: "“"; /* opening quote */
+  top: 0.2em;
+  left: 0;
+  transform: translate(-15%, -15%);
+}
+.testimonials-slider::after {
+  content: "”"; /* closing quote */
+  bottom: 0.15em;
+  right: 0;
+  transform: translate(15%, 15%);
+}
+/* Ensure the actual slider content sits above decorative quotes */
+.testimonials-slider .embla {
+  position: relative;
+  z-index: 2;
+}
+/* Add a little horizontal padding safety so quotes don't collide on very small screens */
+@media (max-width: 480px) {
+  .testimonials-slider {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+.content ul > li {
+  position: relative;
+  padding-left: 1.2em; /* space for the bullet */
+  margin-bottom: 1em;
+}
+.content ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.9em;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 0.35em solid transparent;
+  border-bottom: 0.35em solid transparent;
+  border-left: 0.5em solid var(--navy); /* default brand yellow */
+}
+
+/* //////////////////////////////////////////////////////////////////////////////////////////////////////////////////// */
+/* 11 Image triangle ////////////////////////////////////////////////////////////////////////////////////////////////// */
+/* //////////////////////////////////////////////////////////////////////////////////////////////////////////////////// */
+.brand-corner::before {
+  /* image corner triangle uses --brand-corner with a fallback to --yellow */
+  content: "";
+
+  /* Filter button icon box styles */
+  .icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+  }
+
+  .filter-btn.is-active {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px);
+  }
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  width: 0;
+  height: 0;
+  border-top: 40px solid var(--brand-corner, var(--yellow));
+  border-left: 40px solid transparent;
+}
+
+/* Convenience alias for the blue corner that maps to the same variable system */
+.blue-corner::before {
+  border-top: 40px solid var(--brand-corner, var(--blue));
+}
+
+/* Helper classes for brand-corner colors */
+.brand-corner--navy {
+  --brand-corner: var(--navy);
+}
+.brand-corner--yellow {
+  --brand-corner: var(--yellow);
+}
+.brand-corner--background {
+  --brand-corner: var(--background);
+}
+.brand-corner--accent {
+  --brand-corner: var(--accent);
+}
+.brand-corner--accent-light {
+  --brand-corner: var(--accent-light);
+}
+.brand-corner--white {
+  --brand-corner: var(--white);
+}
+.brand-corner--beige {
+  --brand-corner: var(--beige);
+}
+.brand-corner--brick {
+  --brand-corner: var(--brick);
+}
+.brand-corner--orange {
+  --brand-corner: var(--orange);
+}
+.brand-corner--blue {
+  --brand-corner: var(--blue);
+}
+.brand-corner--black {
+  --brand-corner: var(--black);
+}
+.brand-corner--red {
+  --brand-corner: var(--red);
+}
+.brand-corner--current {
+  --brand-corner: currentColor;
+}
+/* Make sure the element that gets `yellow-corner` is positioned and
+   can show overflowing pseudo-elements. By default, images are replaced
+   elements and do not establish positioning for ::after. Use this
+   helper to apply the triangle to a wrapper (recommended) or to an
+   image with display:block and position:relative.
+*/
+.brand-corner {
+  position: relative;
+  overflow: visible; /* allow the ::after triangle to render outside */
+  z-index: 0; /* put base element behind the triangle if needed */
+}
+
+.img-triangle--navy,
+.img-triangle--beige,
+.img-triangle--brick,
+.img-triangle--orange,
+.img-triangle--blue,
+.img-triangle--red,
+.img-triangle--navy,
+.img-triangle--yellow {
+  /* Ensure images can host pseudo-elements: make block-level and positioned */
+  display: block;
+  position: relative;
+}
+
+/* Triangle pseudo-element for image corners. Use the --brand-corner variable
+   if present, otherwise fall back to the navy color for this utility. */
+.img-triangle--navy::before,
+.img-triangle--beige::before,
+.img-triangle--brick::before,
+.img-triangle--orange::before,
+.img-triangle--blue::before,
+.img-triangle--red::before,
+.img-triangle--navy::before,
+.img-triangle--yellow::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-top: 55px solid var(--white);
+  border-left: 55px solid transparent;
+  pointer-events: none;
+  z-index: 48;
+}
+
+.img-triangle--navy::after,
+.img-triangle--beige::after,
+.img-triangle--brick::after,
+.img-triangle--orange::after,
+.img-triangle--blue::after,
+.img-triangle--red::after,
+.img-triangle--navy::after,
+.img-triangle--yellow::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  /* triangle color driven by --img-triangle-color so we can map helpers */
+  border-top: 40px solid var(--img-triangle-color);
+  border-left: 40px solid transparent;
+  pointer-events: none;
+  z-index: 49;
+}
+
+/* Color helpers for img triangle foreground (the visible triangle) */
+.img-triangle--beige {
+  --img-triangle-color: var(--beige);
+}
+.img-triangle--brick {
+  --img-triangle-color: var(--brick);
+}
+.img-triangle--orange {
+  --img-triangle-color: var(--orange);
+}
+.img-triangle--blue {
+  --img-triangle-color: var(--blue);
+}
+.img-triangle--red {
+  --img-triangle-color: var(--red);
+}
+.img-triangle--navy {
+  --img-triangle-color: var(--navy);
+}
+.img-triangle--yellow {
+  --img-triangle-color: var(--yellow);
+}
+
+/* ------------------------------------------------------------------------- */
+/* 12. Buttons & Table of Contents (TOC)                                         */
+/* ------------------------------------------------------------------------- */
+/* Global button variants to use across the site. Use `btn-light` for the
+   light theme (beige background, navy text) and `btn-dark` for the inverse.
+   These are intentionally simple so Tailwind utilities can still be combined. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.3rem 2rem;
+
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    opacity 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+/* Color modifiers: use as `btn btn--light` or legacy `btn-light` */
+.btn--light,
+.btn-light {
+  background: var(--beige);
+  color: var(--navy);
+}
+.btn--light:hover,
+.btn-light:hover {
+  opacity: 0.95;
+}
+
+.btn--dark,
+.btn-dark {
+  background: var(--navy);
+  color: var(--white);
+}
+.btn--dark:hover,
+.btn-dark:hover {
+  opacity: 0.95;
+}
+
+/* Add rule to make .site-header--sticky background transparent when mobile nav is open */
+.menu-open .site-header--sticky {
+  background-color: rgba(255, 255, 255, 0);
+}

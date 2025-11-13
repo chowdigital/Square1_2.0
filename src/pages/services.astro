@@ -1,0 +1,107 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { sanityClient } from '../lib/sanityClient';
+import { allServicesQuery } from '../lib/queries';
+
+const services = await sanityClient.fetch(allServicesQuery);
+---
+
+<Layout>
+  <h1>Our Services</h1>
+  
+  {(!services || services.length === 0) ? (
+    <p>No services found.</p>
+  ) : (
+    <div class="services-grid">
+      {services.map((service: any) => (
+        <article class="service-card">
+          <h2>
+            {service.slug ? (
+              <a href={`/services/${service.slug}`}>{service.title ?? 'Untitled Service'}</a>
+            ) : (
+              <span>{service.title ?? 'Untitled Service'}</span>
+            )}
+          </h2>
+          
+          {service.description && (
+            <p class="service-description">{service.description}</p>
+          )}
+          
+          {service.excerpt && (
+            <p class="service-excerpt">{service.excerpt}</p>
+          )}
+          
+          {service.slug && (
+            <a href={`/services/${service.slug}`} class="learn-more">Learn more →</a>
+          )}
+        </article>
+      ))}
+    </div>
+  )}
+  
+  <hr />
+  
+  <h2>Debug dump (first service)</h2>
+  {services[0] && (
+    <pre>{JSON.stringify(services[0], null, 2)}</pre>
+  )}
+</Layout>
+
+<style>
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+  }
+  
+  .service-card {
+    border: 1px solid #e1e5e9;
+    border-radius: 8px;
+    padding: 1.5rem;
+    background: #fff;
+  }
+  
+  .service-card h2 {
+    margin: 0 0 1rem 0;
+    font-size: 1.5rem;
+  }
+  
+  .service-card h2 a {
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  .service-card h2 a:hover {
+    text-decoration: underline;
+    color: #0066cc;
+  }
+  
+  .service-description,
+  .service-excerpt {
+    margin: 1rem 0;
+    color: #555;
+    line-height: 1.6;
+  }
+  
+  .learn-more {
+    color: #0066cc;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-block;
+    margin-top: 1rem;
+  }
+  
+  .learn-more:hover {
+    text-decoration: underline;
+  }
+  
+  pre {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+</style>

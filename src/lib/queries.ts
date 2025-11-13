@@ -20,3 +20,14 @@ export const singlePostQuery = groq`*[_type == "post" && slug.current == $slug][
   "slug": slug.current,
   "publishedAt": publishedAt
 }`;
+
+// Services queries
+export const allServicesQuery = groq`*[_type == "service"]{
+  ...,
+  "slug": slug.current
+} | order(title asc)`;
+
+export const singleServiceQuery = groq`*[_type == "service" && slug.current == $slug][0]{
+  ...,
+  "slug": slug.current
+}`;

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 609.4 610.2">
+  <!-- Generator: Adobe Illustrator 30.0.0, SVG Export Plug-In . SVG Version: 2.1.1 Build 123)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #fdfaf5;
+        stroke: #fdfaf5;
+      }
+
+      .st0, .st1 {
+        stroke-miterlimit: 10;
+        stroke-width: 7px;
+      }
+
+      .st1 {
+        fill: #f6c244;
+        stroke: #f6c244;
+      }
+    </style>
+  </defs>
+  <polygon class="st0" points="567.6 287.9 567.6 575.6 31.6 575.6 31.6 36.1 317.5 36.1 299.6 18.4 13.8 18.2 13.8 593.8 585.5 593.8 585.5 306.1 567.6 287.9"/>
+  <polygon class="st1" points="585.5 210.2 585.5 18.4 394.9 18.4 585.5 210.2"/>
+</svg>
