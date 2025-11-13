@@ -7,21 +7,27 @@ const pages = await sanityClient.fetch(allPagesQuery);
 ---
 
 <Layout>
-	<h1>Pages from Sanity</h1>
+  <h1>Square1 2.0</h1>
+  
+  <nav>
+    <ul>
+      <li><a href="/news">News</a></li>
+    </ul>
+  </nav>
 
-	{(!pages || pages.length === 0) ? (
-		<p>No pages found in Sanity.</p>
-	) : (
-		<ul>
-			{pages.map((page: any) => (
-				<li>
-					<a href={`/${page.slug}`}>{page.title ?? page._id}</a>
-				</li>
-			))}
-		</ul>
-	)}
+  <h2>Pages from Sanity</h2>
 
-	<hr />
+  {(!pages || pages.length === 0) ? (
+    <p>No pages found in Sanity.</p>
+  ) : (
+    <ul>
+      {pages.map((page: any) => (
+        <li>
+          <a href={`/${page.slug}`}>{page.title ?? page._id}</a>
+        </li>
+      ))}
+    </ul>
+  )}	<hr />
 
 	<h2>Debug dump (first page)</h2>
 	{pages[0] && (

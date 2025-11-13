@@ -1,0 +1,93 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { sanityClient } from '../lib/sanityClient';
+import { allPostsQuery } from '../lib/queries';
+
+const posts = await sanityClient.fetch(allPostsQuery);
+---
+
+<Layout>
+  <h1>News</h1>
+  
+  {(!posts || posts.length === 0) ? (
+    <p>No posts found.</p>
+  ) : (
+    <div class="posts-grid">
+      {posts.map((post: any) => (
+        <article class="post-card">
+          <h2>
+            <a href={`/news/${post.slug}`}>{post.title ?? 'Untitled Post'}</a>
+          </h2>
+          
+          {post.publishedAt && (
+            <time class="post-date">
+              {new Date(post.publishedAt).toLocaleDateString()}
+            </time>
+          )}
+          
+          {post.excerpt && (
+            <p class="post-excerpt">{post.excerpt}</p>
+          )}
+          
+          <a href={`/news/${post.slug}`} class="read-more">Read more →</a>
+        </article>
+      ))}
+    </div>
+  )}
+  
+  <hr />
+  
+  <h2>Debug dump (first post)</h2>
+  {posts[0] && (
+    <pre>{JSON.stringify(posts[0], null, 2)}</pre>
+  )}
+</Layout>
+
+<style>
+  .posts-grid {
+    display: grid;
+    gap: 2rem;
+    margin: 2rem 0;
+  }
+  
+  .post-card {
+    border: 1px solid #e1e5e9;
+    border-radius: 8px;
+    padding: 1.5rem;
+  }
+  
+  .post-card h2 {
+    margin: 0 0 0.5rem 0;
+  }
+  
+  .post-card h2 a {
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  .post-card h2 a:hover {
+    text-decoration: underline;
+  }
+  
+  .post-date {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  
+  .post-excerpt {
+    margin: 1rem 0;
+    color: #555;
+  }
+  
+  .read-more {
+    color: #0066cc;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  
+  .read-more:hover {
+    text-decoration: underline;
+  }
+</style>

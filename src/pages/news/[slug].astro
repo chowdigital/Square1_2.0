@@ -1,0 +1,138 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { sanityClient } from '../../lib/sanityClient';
+import { allPostsQuery, singlePostQuery } from '../../lib/queries';
+
+// Generate static paths for all posts at build time
+export async function getStaticPaths() {
+  const posts = await sanityClient.fetch(allPostsQuery);
+
+  return posts.map((post: any) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+// Get the post from props
+const { post } = Astro.props as { post: any };
+---
+
+<Layout>
+  <article class="post">
+    <header class="post-header">
+      <a href="/news" class="back-link">← Back to News</a>
+      
+      <h1 class="post-title">{post?.title ?? 'Untitled Post'}</h1>
+      
+      {post.publishedAt && (
+        <time class="post-date">
+          Published: {new Date(post.publishedAt).toLocaleDateString()}
+        </time>
+      )}
+    </header>
+    
+    <div class="post-content">
+      {/* For now, show raw content - you can add Portable Text rendering later */}
+      {post.content && (
+        <div class="content-debug">
+          <h3>Content:</h3>
+          <pre>{JSON.stringify(post.content, null, 2)}</pre>
+        </div>
+      )}
+      
+      {/* If you have a simple text field instead of Portable Text */}
+      {post.body && (
+        <div class="post-body">
+          {post.body}
+        </div>
+      )}
+    </div>
+    
+    <hr />
+    
+    <details>
+      <summary>Full Post Data (Debug)</summary>
+      <pre>{JSON.stringify(post, null, 2)}</pre>
+    </details>
+  </article>
+</Layout>
+
+<style>
+  .post {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+  
+  .post-header {
+    margin-bottom: 2rem;
+  }
+  
+  .back-link {
+    color: #666;
+    text-decoration: none;
+    margin-bottom: 1rem;
+    display: inline-block;
+  }
+  
+  .back-link:hover {
+    text-decoration: underline;
+  }
+  
+  .post-title {
+    margin: 1rem 0 0.5rem 0;
+    font-size: 2.5rem;
+    line-height: 1.2;
+  }
+  
+  .post-date {
+    color: #666;
+    font-size: 0.9rem;
+    display: block;
+  }
+  
+  .post-content {
+    line-height: 1.6;
+    margin: 2rem 0;
+  }
+  
+  .content-debug {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 4px;
+    margin: 1rem 0;
+  }
+  
+  .content-debug h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1rem;
+    color: #666;
+  }
+  
+  .post-body {
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+  
+  details {
+    margin-top: 2rem;
+    border: 1px solid #e1e5e9;
+    border-radius: 4px;
+    padding: 1rem;
+  }
+  
+  summary {
+    cursor: pointer;
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  
+  pre {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+</style>
