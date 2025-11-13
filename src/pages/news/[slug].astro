@@ -32,18 +32,35 @@ const { post } = Astro.props as { post: any };
     </header>
     
     <div class="post-content">
-      {/* For now, show raw content - you can add Portable Text rendering later */}
-      {post.content && (
-        <div class="content-debug">
-          <h3>Content:</h3>
-          <pre>{JSON.stringify(post.content, null, 2)}</pre>
+      {/* Render Portable Text content properly */}
+      {post.body && (
+        <div class="post-body">
+          {post.body.map((block: any, index: number) => {
+            if (block._type === 'block') {
+              // Handle text blocks
+              const text = block.children?.map((child: any) => child.text).join('') || '';
+              
+              if (block.style === 'h1') {
+                return <h1>{text}</h1>;
+              } else if (block.style === 'h2') {
+                return <h2>{text}</h2>;
+              } else if (block.style === 'h3') {
+                return <h3>{text}</h3>;
+              } else {
+                return <p>{text}</p>;
+              }
+            }
+            // Handle other block types (images, etc.) later
+            return null;
+          })}
         </div>
       )}
       
-      {/* If you have a simple text field instead of Portable Text */}
-      {post.body && (
-        <div class="post-body">
-          {post.body}
+      {/* Fallback: show content field if no body */}
+      {!post.body && post.content && (
+        <div class="content-debug">
+          <h3>Raw Content:</h3>
+          <pre>{JSON.stringify(post.content, null, 2)}</pre>
         </div>
       )}
     </div>
